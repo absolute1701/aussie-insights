@@ -2,7 +2,7 @@
 title: "Test"
 pubDate: 2026-12-30
 summary: "Test Summary."
-category: "Test Category"
+category: "Rates & RBA"
 draft: false
 ---
 
