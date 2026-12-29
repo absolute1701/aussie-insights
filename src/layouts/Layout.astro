@@ -1,5 +1,4 @@
-﻿---
-import '../styles/global.css';
+﻿import '../styles/global.css';
 
 interface Props {
   title: string;
@@ -34,7 +33,7 @@ const navLinks = [
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/images/logo-kangaroo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -52,13 +51,11 @@ const navLinks = [
         <div class="flex items-center justify-between h-16">
           <!-- Brand Mark -->
           <a href="/" class="flex items-center gap-2.5 group">
-            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-brand-900 text-white font-serif font-bold text-lg tracking-tight">
-              <img
-  src="/images/logo-kangaroo.png"
-  alt="Aussie Insights kangaroo logo"
-  class="h-8 w-8 rounded object-contain"
-/>
-            </span>
+            <img
+              src="/images/logo-kangaroo.png"
+              alt="Aussie Insights kangaroo logo"
+              class="h-8 w-8 rounded object-contain"
+            />
             <div class="leading-tight">
               <span class="block font-serif font-bold text-lg text-slate-900 group-hover:text-brand-900 transition-colors">
                 Aussie Insights
@@ -157,13 +154,13 @@ const navLinks = [
           <div>
             <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Live Trackers</h3>
             <ul class="mt-3 space-y-2 text-sm">
-              <li><a href="/inflation-wages" class="hover:text-white transition-colors">Inflation & Wage Price Index</a></li>
+              <li><a href="/inflation-wages" class="hover:text-white transition-colors">Inflation &amp; Wage Price Index</a></li>
               <li><a href="/credit-cards" class="hover:text-white transition-colors">RBA Credit Card Statistics</a></li>
               <li><a href="/atms" class="hover:text-white transition-colors">Australian ATM Withdrawals</a></li>
             </ul>
           </div>
           <div>
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Journalists & Media</h3>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Journalists &amp; Media</h3>
             <p class="mt-3 text-sm text-slate-400 leading-relaxed">
               Charts are free to embed or republish with attribution to <span class="text-slate-200">aussieinsights.com.au</span>.
             </p>
@@ -171,13 +168,13 @@ const navLinks = [
               href="mailto:graham@aussieinsights.com.au"
               class="inline-block mt-2 text-sm font-medium text-emerald-400 hover:text-emerald-300"
             >
-              graham@aussieinsights.com.au â†’
+              graham@aussieinsights.com.au &rarr;
             </a>
           </div>
         </div>
         <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-500">
-          <p>Â© {new Date().getFullYear()} Aussie Insights Â· Graham Cooke. All data sourced from ABS & RBA.</p>
-          <p>General information only â€” not personal financial advice.</p>
+          <p>&copy; {new Date().getFullYear()} Aussie Insights &middot; Graham Cooke. All data sourced from ABS &amp; RBA.</p>
+          <p>General information only &mdash; not personal financial advice.</p>
         </div>
       </div>
     </footer>
