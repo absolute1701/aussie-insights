@@ -2,7 +2,7 @@
   "title": "Australian Inflation & Wage Growth",
   "source": "Reserve Bank of Australia (Tables G1 & H4) / ABS",
   "sourceUrl": "https://www.rba.gov.au/statistics/tables/",
-  "updatedAt": "2026-12-29T04:31:45Z",
+  "updatedAt": "2026-12-29T05:19:23Z",
   "latestPeriod": "2026-Q3",
   "latestPeriodLabel": "Q3 2026",
   "kpis": {
@@ -36,7 +36,7 @@
     },
     {
       "key": "real_wage_growth",
-      "label": "Real Wage Growth (WPI \u2212 CPI %)",
+      "label": "Real Wage Growth (WPI - CPI %)",
       "default": true
     },
     {
