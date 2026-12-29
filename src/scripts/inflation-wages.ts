@@ -454,7 +454,7 @@ function renderCatChart() {
       },
       plugins: {
         legend: {
-          position: window.innerWidth >= 1024 ? 'right' : 'bottom',
+          position: 'bottom',
           labels: { boxWidth: 12, usePointStyle: true, padding: 10, font: { size: 11 } },
           onClick: (_evt, legendItem) => {
             const idx = legendItem.datasetIndex;
