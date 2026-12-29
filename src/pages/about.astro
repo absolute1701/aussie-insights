@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../layouts/Layout.astro';
+import MediaBox from '../components/MediaBox.astro';
 ---
 
 <Layout
@@ -56,9 +57,12 @@ import Layout from '../layouts/Layout.astro';
           href="/articles"
           class="font-semibold text-brand-900 hover:underline"
         >
-          Selection Of Graham&apos;s Published Articles &rarr;
+          <span class="whitespace-nowrap">Selection Of Graham&apos;s Published Articles &rarr;</span>
         </a>
       </div>
     </div>
-  </section>
+    <div class="mt-10">
+    <MediaBox />
+  </div>
+</section>
 </Layout>
