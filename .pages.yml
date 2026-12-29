@@ -17,9 +17,13 @@ content:
         label: Slug
         type: string
         required: true
-      - name: date
-        label: Date
+      - name: pubDate
+        label: Publish Date
         type: date
+        required: true
+      - name: summary
+        label: Summary
+        type: text
         required: true
       - name: category
         label: Category

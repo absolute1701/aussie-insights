@@ -1,7 +1,7 @@
 ---
 title: New Test
-slug: New Test
-date: 2026-12-30
+pubDate: 2026-12-30
+summary: "Test dispatch published via Pages CMS."
 category: Consumer
 ---
 New Test
