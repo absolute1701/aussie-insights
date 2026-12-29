@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import KpiCard from '../components/KpiCard.astro';
 
-// Sample figures for Step 2 â€” we will wire these to live automated JSON in Step 3
+// Sample figures for Step 2 — we will wire these to live automated JSON in Step 3
 const headlineKpis = [
   {
     label: 'Inflation (CPI)',
@@ -58,6 +58,7 @@ const trackers = [
     description:
       'Compare re-indexed price changes across everyday spending categories alongside Australian Wage Price Index growth.',
     href: '/inflation-wages',
+    nextUpdate: 'Expected next update: late Jan 2027 (ABS CPI) / mid-Feb 2027 (WPI)',
     highlights: ['Re-indexed to 100 baseline', 'Multi-category comparison', 'WPI vs CPI overlay'],
   },
   {
@@ -66,6 +67,7 @@ const trackers = [
     description:
       'Track per-card spending, repayments, credit limits, and balances accruing interest using official RBA personal card data.',
     href: '/credit-cards',
+    nextUpdate: 'Expected next update: early Feb 2027 (RBA Statistical Tables release)',
     highlights: ['Per-card averages since 2002', 'Dual-axis counts & dollars', 'CSV & PNG export'],
   },
   {
@@ -74,6 +76,7 @@ const trackers = [
     description:
       "Monitor Australia's long-term shift away from cash across debit and credit ATM withdrawal counts and dollar values.",
     href: '/atms',
+    nextUpdate: 'Expected next update: early Feb 2027 (RBA Statistical Tables release)',
     highlights: ['Domestic vs total withdrawals', 'Debit & credit breakdown', 'Auto-updated on release'],
   },
 ];
@@ -179,6 +182,11 @@ const trackers = [
           >
             Open Tracker
           </a>
+          {tracker.nextUpdate && (
+            <p class="mt-2 text-center text-[11px] text-slate-500">
+              {tracker.nextUpdate}
+            </p>
+          )}
         </article>
       ))}
     </div>
