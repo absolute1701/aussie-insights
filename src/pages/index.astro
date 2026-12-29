@@ -1,15 +1,15 @@
----
+﻿---
 import Layout from '../layouts/Layout.astro';
 import KpiCard from '../components/KpiCard.astro';
 
-// Sample figures for Step 2 — we will wire these to live automated JSON in Step 3
+// Sample figures for Step 2 â€” we will wire these to live automated JSON in Step 3
 const headlineKpis = [
   {
     label: 'Inflation (CPI)',
     value: '2.8%',
     change: 'YoY',
     trend: 'neutral' as const,
-    period: 'Sample · Live in Step 3',
+    period: 'Sample &middot; Live in Step 3',
     source: 'ABS',
     href: '/inflation-wages',
   },
@@ -18,7 +18,7 @@ const headlineKpis = [
     value: '3.5%',
     change: 'YoY',
     trend: 'down' as const,
-    period: 'Sample · Live in Step 3',
+    period: 'Sample &middot; Live in Step 3',
     source: 'ABS',
     href: '/inflation-wages',
   },
@@ -27,7 +27,7 @@ const headlineKpis = [
     value: '$1,520',
     change: 'Per card',
     trend: 'up' as const,
-    period: 'Sample · Live in Step 3',
+    period: 'Sample &middot; Live in Step 3',
     source: 'RBA',
     href: '/credit-cards',
   },
@@ -36,7 +36,7 @@ const headlineKpis = [
     value: '27.4M',
     change: '-6.2% YoY',
     trend: 'down' as const,
-    period: 'Sample · Live in Step 3',
+    period: 'Sample &middot; Live in Step 3',
     source: 'RBA',
     href: '/atms',
   },
@@ -56,7 +56,7 @@ const mediaOutlets = [
 
 const trackers = [
   {
-    tag: 'ABS · Monthly & Quarterly',
+    tag: 'ABS &middot; Monthly & Quarterly',
     title: 'Inflation & Wage Growth Tracker',
     description:
       'Compare re-indexed price changes across everyday spending categories alongside Australian Wage Price Index growth.',
@@ -64,7 +64,7 @@ const trackers = [
     highlights: ['Re-indexed to 100 baseline', 'Multi-category comparison', 'WPI vs CPI overlay'],
   },
   {
-    tag: 'RBA Table C1.2 · Monthly',
+    tag: 'RBA Table C1.2 &middot; Monthly',
     title: 'Australian Credit Card Insights',
     description:
       'Track per-card spending, repayments, credit limits, and balances accruing interest using official RBA personal card data.',
@@ -72,10 +72,10 @@ const trackers = [
     highlights: ['Per-card averages since 2002', 'Dual-axis counts & dollars', 'CSV & PNG export'],
   },
   {
-    tag: 'RBA Table C4.1 · Monthly',
+    tag: 'RBA Table C4.1 &middot; Monthly',
     title: 'ATM Cash Withdrawals Tracker',
     description:
-      'Monitor Australia’s long-term shift away from cash across debit and credit ATM withdrawal counts and dollar values.',
+      'Monitor Australiaâ€™s long-term shift away from cash across debit and credit ATM withdrawal counts and dollar values.',
     href: '/atms',
     highlights: ['Domestic vs total withdrawals', 'Debit & credit breakdown', 'Auto-updated on release'],
   },
@@ -97,7 +97,7 @@ const trackers = [
         </h1>
 
         <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
-          Interactive, self-updating charts tracking Australia’s cost of living, wage growth, credit card debt, and cash usage—straight from official ABS and RBA releases without the spreadsheets.
+          Interactive, self-updating charts tracking Australiaâ€™s cost of living, wage growth, credit card debt, and cash usageâ€”straight from official ABS and RBA releases without the spreadsheets.
         </p>
 
         <div class="mt-7 flex flex-wrap gap-3">
@@ -180,7 +180,7 @@ const trackers = [
             href={tracker.href}
             class="mt-5 inline-flex items-center justify-center px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-brand-900 transition-colors"
           >
-            Open Tracker →
+            Open Tracker â†’
           </a>
         </article>
       ))}
@@ -195,22 +195,22 @@ const trackers = [
           For Producers & Journalists
         </span>
         <h2 class="mt-2 font-serif text-2xl sm:text-3xl font-bold text-white">
-          Need live commentary or custom ABS/RBA cuts?
+          Need live commentary on consumer issues or RBA cuts?
         </h2>
         <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-          Aussie Insights is founded and maintained by <strong class="text-white">Graham Cooke</strong>, an independent Australian personal finance commentator and data journalist with over 1,000 live television and radio appearances. Available for rapid-turnaround broadcast interviews, print quotes, and bespoke consumer data analysis.
+          Aussie Insights is founded and maintained by <strong class="text-white">Graham Cooke</strong>, an independent Australian personal finance commentator with 12 years of experience commenting on consumer issues in Australian media. Available for rapid-turnaround broadcast interviews, print quotes, and bespoke consumer data analysis.
         </p>
       </div>
 
       <div class="flex flex-col gap-3 lg:items-end">
         <a
-          href="mailto:graham@aussieinsights.com.au?subject=Media%20Enquiry%20-%20Aussie%20Insights"
+          href="mailto:mediadesk@aussieinsights.com.au?subject=Media%20Enquiry%20-%20Aussie%20Insights"
           class="w-full lg:w-auto inline-flex items-center justify-center px-6 py-3 rounded-lg bg-white text-brand-950 text-sm font-semibold hover:bg-emerald-50 transition-colors"
         >
           Email Media Desk
         </a>
         <p class="text-xs text-slate-400 lg:text-right">
-          graham@aussieinsights.com.au · Sydney, NSW
+          mediadesk@aussieinsights.com.au &middot; Sydney, NSW
         </p>
       </div>
     </div>
