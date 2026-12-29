@@ -1,16 +1,218 @@
 ---
+import Layout from '../layouts/Layout.astro';
+import KpiCard from '../components/KpiCard.astro';
+
+// Sample figures for Step 2 — we will wire these to live automated JSON in Step 3
+const headlineKpis = [
+  {
+    label: 'Inflation (CPI)',
+    value: '2.8%',
+    change: 'YoY',
+    trend: 'neutral' as const,
+    period: 'Sample · Live in Step 3',
+    source: 'ABS',
+    href: '/inflation',
+  },
+  {
+    label: 'Wage Price Index',
+    value: '3.5%',
+    change: 'YoY',
+    trend: 'down' as const,
+    period: 'Sample · Live in Step 3',
+    source: 'ABS',
+    href: '/inflation',
+  },
+  {
+    label: 'Avg Balance Accruing Interest',
+    value: '$1,520',
+    change: 'Per card',
+    trend: 'up' as const,
+    period: 'Sample · Live in Step 3',
+    source: 'RBA',
+    href: '/credit-cards',
+  },
+  {
+    label: 'Monthly ATM Withdrawals',
+    value: '27.4M',
+    change: '-6.2% YoY',
+    trend: 'down' as const,
+    period: 'Sample · Live in Step 3',
+    source: 'RBA',
+    href: '/atms',
+  },
+];
+
+const mediaOutlets = [
+  'ABC News',
+  '7 News',
+  '9 News',
+  '10 News First',
+  'Sunrise',
+  'Today',
+  'Sky News',
+  '3AW',
+  'Money Magazine',
+];
+
+const trackers = [
+  {
+    tag: 'ABS · Monthly & Quarterly',
+    title: 'Inflation & Wage Growth Tracker',
+    description:
+      'Compare re-indexed price changes across everyday spending categories alongside Australian Wage Price Index growth.',
+    href: '/inflation',
+    highlights: ['Re-indexed to 100 baseline', 'Multi-category comparison', 'WPI vs CPI overlay'],
+  },
+  {
+    tag: 'RBA Table C1.2 · Monthly',
+    title: 'Australian Credit Card Insights',
+    description:
+      'Track per-card spending, repayments, credit limits, and balances accruing interest using official RBA personal card data.',
+    href: '/credit-cards',
+    highlights: ['Per-card averages since 2002', 'Dual-axis counts & dollars', 'CSV & PNG export'],
+  },
+  {
+    tag: 'RBA Table C4.1 · Monthly',
+    title: 'ATM Cash Withdrawals Tracker',
+    description:
+      'Monitor Australia’s long-term shift away from cash across debit and credit ATM withdrawal counts and dollar values.',
+    href: '/atms',
+    highlights: ['Domestic vs total withdrawals', 'Debit & credit breakdown', 'Auto-updated on release'],
+  },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Aussie Insights | Australian Economic & Consumer Data Trackers">
+  <!-- Hero Section -->
+  <section class="bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 border border-emerald-200 text-brand-900 text-xs font-semibold mb-5">
+          <span class="w-2 h-2 rounded-full bg-brand-600"></span>
+          Automated ABS & RBA Consumer Data Portal
+        </div>
+
+        <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-tight">
+          Clear Australian economic data, built for households and journalists.
+        </h1>
+
+        <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
+          Interactive, self-updating charts tracking Australia’s cost of living, wage growth, credit card debt, and cash usage—straight from official ABS and RBA releases without the spreadsheets.
+        </p>
+
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a
+            href="#trackers"
+            class="inline-flex items-center px-5 py-2.5 rounded-lg bg-brand-900 text-white text-sm font-semibold hover:bg-brand-700 transition-colors"
+          >
+            Explore Live Trackers
+          </a>
+          <a
+            href="#media-enquiries"
+            class="inline-flex items-center px-5 py-2.5 rounded-lg bg-white text-slate-800 border border-slate-300 text-sm font-semibold hover:bg-slate-50 transition-colors"
+          >
+            Media & Commentary Desk
+          </a>
+        </div>
+      </div>
+
+      <!-- Above-the-Fold KPI Tiles -->
+      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {headlineKpis.map((kpi) => <KpiCard {...kpi} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Monochrome Media Credibility Strip -->
+  <section class="bg-slate-100/80 border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <p class="text-center text-[11px] font-semibold uppercase tracking-widest text-slate-500 mb-4">
+        Research & Commentary Featured Across Australian Media
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+        {mediaOutlets.map((outlet) => (
+          <span class="text-sm sm:text-base font-serif font-semibold text-slate-500/90 tracking-tight select-none">
+            {outlet}
+          </span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Trackers Directory -->
+  <section id="trackers" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900">
+          Interactive Data Trackers
+        </h2>
+        <p class="mt-1.5 text-sm sm:text-base text-slate-600">
+          Select a dataset to filter timeframes, compare series, and download publication-ready charts.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {trackers.map((tracker) => (
+        <article class="flex flex-col bg-white rounded-xl border border-slate-200 p-6 shadow-xs hover:border-brand-700 hover:shadow-md transition-all">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-700">
+            {tracker.tag}
+          </span>
+          <h3 class="mt-2 font-serif text-xl font-bold text-slate-900">
+            <a href={tracker.href} class="hover:text-brand-900 transition-colors">
+              {tracker.title}
+            </a>
+          </h3>
+          <p class="mt-2.5 text-sm text-slate-600 leading-relaxed flex-1">
+            {tracker.description}
+          </p>
+
+          <ul class="mt-4 pt-4 border-t border-slate-100 space-y-1.5 text-xs text-slate-600">
+            {tracker.highlights.map((item) => (
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-600 shrink-0"></span>
+                {item}
+              </li>
+            ))}
+          </ul>
+
+          <a
+            href={tracker.href}
+            class="mt-5 inline-flex items-center justify-center px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-brand-900 transition-colors"
+          >
+            Open Tracker →
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- For Journalists & Media Block -->
+  <section id="media-enquiries" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-6">
+    <div class="bg-brand-950 text-white rounded-2xl p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+      <div class="lg:col-span-2">
+        <span class="text-xs font-semibold uppercase tracking-widest text-emerald-300">
+          For Producers & Journalists
+        </span>
+        <h2 class="mt-2 font-serif text-2xl sm:text-3xl font-bold text-white">
+          Need live commentary or custom ABS/RBA cuts?
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+          Aussie Insights is founded and maintained by <strong class="text-white">Graham Cooke</strong>, an independent Australian personal finance commentator and data journalist with over 1,000 live television and radio appearances. Available for rapid-turnaround broadcast interviews, print quotes, and bespoke consumer data analysis.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-3 lg:items-end">
+        <a
+          href="mailto:graham@aussieinsights.com.au?subject=Media%20Enquiry%20-%20Aussie%20Insights"
+          class="w-full lg:w-auto inline-flex items-center justify-center px-6 py-3 rounded-lg bg-white text-brand-950 text-sm font-semibold hover:bg-emerald-50 transition-colors"
+        >
+          Email Media Desk
+        </a>
+        <p class="text-xs text-slate-400 lg:text-right">
+          graham@aussieinsights.com.au · Sydney, NSW
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>
