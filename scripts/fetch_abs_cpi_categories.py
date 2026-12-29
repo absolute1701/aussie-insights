@@ -6,8 +6,8 @@ from pathlib import Path
 
 import requests
 
-# Official ABS Data API (SDMX-CSV with labels) - no bot-blocking
-CPI_API_URL = "https://data.api.abs.gov.au/rest/data/ABS,CPI/1..10.50.M?startPeriod=2017-09&format=csvfilewithlabels"
+# Official ABS Data API (versioned Monthly CPI 2.0.0 & Quarterly WPI)
+CPI_API_URL = "https://data.api.abs.gov.au/rest/data/ABS,CPI,2.0.0/1..10.50.M?startPeriod=2017-09&format=csvfilewithlabels"
 WPI_API_URL = "https://data.api.abs.gov.au/rest/data/ABS,WPI/1.THRPEB..TOT.10.AUS.Q?startPeriod=2017-Q3&format=csvfilewithlabels"
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -76,9 +76,13 @@ def reindex_to_100(values: list[float | None]) -> list[float | None]:
 def fetch_and_build():
     mapping = load_names_mapping()
 
-    print("Fetching Monthly CPI categories from ABS Data API...")
-    cpi_resp = requests.get(CPI_API_URL, timeout=60)
-    cpi_resp.raise_for_status()
+    print("Fetching Monthly CPI categories from ABS Data API (ABS,CPI,2.0.0)...")
+    try:
+        cpi_resp = requests.get(CPI_API_URL, timeout=60)
+        cpi_resp.raise_for_status()
+    except requests.RequestException as exc:
+        print(f"WARNING: ABS Data API is currently unavailable ({exc}). Skipping ABS update so RBA updates can still commit.")
+        return
 
     reader = csv.DictReader(io.StringIO(cpi_resp.text))
     series_meta = {}
@@ -110,20 +114,23 @@ def fetch_and_build():
     series_list = sorted(series_meta.values(), key=lambda s: (s["category"], s["name"]))
 
     print("Fetching Quarterly WPI from ABS Data API...")
-    wpi_resp = requests.get(WPI_API_URL, timeout=60)
     wpi_by_ym = {}
-    if wpi_resp.ok:
-        for row in csv.DictReader(io.StringIO(wpi_resp.text)):
-            sector = (row.get("SECTOR") or "").lower()
-            if "private and public" not in sector:
-                continue
-            ym = quarter_to_ym((row.get("TIME_PERIOD") or "").strip())
-            obs = (row.get("OBS_VALUE") or "").strip()
-            if ym and obs:
-                try:
-                    wpi_by_ym[ym] = float(obs)
-                except ValueError:
-                    pass
+    try:
+        wpi_resp = requests.get(WPI_API_URL, timeout=60)
+        if wpi_resp.ok:
+            for row in csv.DictReader(io.StringIO(wpi_resp.text)):
+                sector = (row.get("SECTOR") or "").lower()
+                if "private and public" not in sector:
+                    continue
+                ym = quarter_to_ym((row.get("TIME_PERIOD") or "").strip())
+                obs = (row.get("OBS_VALUE") or "").strip()
+                if ym and obs:
+                    try:
+                        wpi_by_ym[ym] = float(obs)
+                    except ValueError:
+                        pass
+    except requests.RequestException as exc:
+        print(f"WARNING: ABS WPI API unavailable ({exc}). Proceeding with CPI categories only.")
 
     raw_series: dict[str, list[float | None]] = {
         s["key"]: [data_by_date[d].get(s["key"]) for d in dates] for s in series_list
