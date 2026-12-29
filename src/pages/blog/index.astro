@@ -1,0 +1,101 @@
+﻿---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const categories = ['All', ...Array.from(new Set(posts.map((p) => p.data.category)))];
+
+const formatDate = (d: Date) =>
+  d.toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Australia/Sydney' });
+---
+
+<Layout title="Blog & Daily Notes — Aussie Insights" description="Daily commentary and data notes on Australian inflation, wages, housing, credit cards, and cash.">
+  <section class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <p class="text-xs font-semibold tracking-widest uppercase text-brand-700 mb-2">
+          Daily Desk Notes
+        </p>
+        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
+          Blog
+        </h1>
+        <p class="mt-2 text-slate-600 max-w-2xl">
+          Short commentary and chart notes on RBA releases, ABS categories, and Australian household finances.
+        </p>
+      </div>
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-50 border border-emerald-200 text-xs font-semibold text-brand-900 self-start md:self-auto">
+        <span class="w-2 h-2 rounded-full bg-brand-600"></span>
+        {posts.length} {posts.length === 1 ? 'post' : 'posts'}
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2 mb-8 pb-4 border-b border-slate-200" id="blog-filters">
+      {categories.map((cat, idx) => (
+        <button
+          type="button"
+          data-cat={cat}
+          class:list={[
+            'blog-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer',
+            idx === 0
+              ? 'bg-brand-900 text-white border-brand-900'
+              : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50',
+          ]}
+        >
+          {cat}
+        </button>
+      ))}
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="blog-grid">
+      {posts.map((post) => (
+        <a
+          href={`/blog/${post.id}`}
+          data-category={post.data.category}
+          class="blog-card group flex flex-col justify-between bg-white border border-slate-200 rounded-xl p-6 hover:shadow-md hover:border-emerald-300 transition-all"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-wider text-brand-700 mb-3">
+              <span>{post.data.category}</span>
+              <span class="text-slate-400 font-medium normal-case">{formatDate(post.data.pubDate)}</span>
+            </div>
+            <h2 class="font-serif text-xl font-bold text-slate-900 leading-snug group-hover:text-brand-800 transition-colors mb-2">
+              {post.data.title}
+            </h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              {post.data.summary}
+            </p>
+          </div>
+          <span class="mt-5 inline-flex items-center text-xs font-semibold text-brand-700 group-hover:underline">
+            Read note →
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('.blog-filter-btn');
+  const cards = document.querySelectorAll<HTMLAnchorElement>('.blog-card');
+
+  btns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.dataset.cat || 'All';
+      btns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('bg-brand-900', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('border-brand-900', active);
+        b.classList.toggle('bg-white', !active);
+        b.classList.toggle('text-slate-700', !active);
+        b.classList.toggle('border-slate-300', !active);
+      });
+      cards.forEach((card) => {
+        const match = selected === 'All' || card.dataset.category === selected;
+        card.classList.toggle('hidden', !match);
+      });
+    });
+  });
+</script>
