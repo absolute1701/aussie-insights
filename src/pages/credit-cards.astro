@@ -1,0 +1,183 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Australian Credit Card Insights | Aussie Insights"
+  description="Interactive Australian personal credit card statistics from RBA Table C1.2: per-card spending, repayments, credit limits, and balances accruing interest."
+>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <!-- Page Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-200">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-widest text-brand-700">
+          RBA Table C1.2 · Monthly Personal Cards
+        </span>
+        <h1 class="mt-1.5 font-serif text-3xl sm:text-4xl font-bold text-slate-900">
+          Australian Credit Card Insights
+        </h1>
+        <p class="mt-2 text-sm sm:text-base text-slate-600 max-w-2xl">
+          Compare per-card spending, repayments, limits, and interest-accruing balances across Australia. Select multiple metrics to plot counts and dollar values side by side.
+        </p>
+      </div>
+      <div class="shrink-0">
+        <span
+          id="data-stamp"
+          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-50 border border-emerald-200 text-brand-900 text-xs font-semibold"
+        >
+          <span class="w-2 h-2 rounded-full bg-brand-600"></span>
+          Loading latest RBA release...
+        </span>
+      </div>
+    </div>
+
+    <!-- Live KPI Summary Row -->
+    <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Purchases / Card</div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span id="kpi-purchases" class="num text-2xl font-bold text-slate-900">—</span>
+          <span id="kpi-purchases-yoy" class="num text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">—</span>
+        </div>
+        <div class="mt-1 text-[11px] text-slate-500">Monthly personal spend per card</div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Interest-Bearing Bal / Card</div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span id="kpi-interest" class="num text-2xl font-bold text-slate-900">—</span>
+          <span id="kpi-interest-yoy" class="num text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">—</span>
+        </div>
+        <div class="mt-1 text-[11px] text-slate-500">Average balance accruing interest</div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Avg Credit Limit</div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span id="kpi-limit" class="num text-2xl font-bold text-slate-900">—</span>
+          <span id="kpi-limit-yoy" class="num text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">—</span>
+        </div>
+        <div class="mt-1 text-[11px] text-slate-500">Average limit per personal card</div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Personal Cards on Issue</div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span id="kpi-cards" class="num text-2xl font-bold text-slate-900">—</span>
+          <span id="kpi-cards-yoy" class="num text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">—</span>
+        </div>
+        <div class="mt-1 text-[11px] text-slate-500">Total active & inactive personal cards</div>
+      </div>
+    </div>
+
+    <!-- Main Interactive Dashboard -->
+    <div class="mt-6 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+      <!-- Top Control Bar -->
+      <div class="p-4 sm:p-5 bg-slate-50/80 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <!-- Timeframe Quick Pills -->
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Timeframe presets">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 mr-1.5">Range:</span>
+          {['1Y', '3Y', '5Y', '10Y', 'ALL'].map((range) => (
+            <button
+              type="button"
+              data-range={range}
+              class="range-btn px-3 py-1.5 rounded-md text-xs font-semibold border transition-colors cursor-pointer bg-white text-slate-700 border-slate-300 hover:bg-brand-50 hover:text-brand-900 hover:border-emerald-300"
+            >
+              {range === 'ALL' ? 'All' : range}
+            </button>
+          ))}
+        </div>
+
+        <!-- Exact Date Dropdowns & Export Buttons -->
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="flex items-center gap-2 text-xs font-semibold text-slate-700">
+            <label class="flex items-center gap-1.5">
+              <span>From</span>
+              <select
+                id="start-date"
+                class="num rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 cursor-pointer"
+              ></select>
+            </label>
+            <label class="flex items-center gap-1.5">
+              <span>To</span>
+              <select
+                id="end-date"
+                class="num rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 cursor-pointer"
+              ></select>
+            </label>
+          </div>
+
+          <div class="h-5 w-px bg-slate-300 hidden sm:block"></div>
+
+          <div class="flex items-center gap-2">
+            <button
+              id="btn-download-png"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-brand-900 text-white text-xs font-semibold hover:bg-brand-700 transition-colors cursor-pointer"
+            >
+              Download PNG
+            </button>
+            <button
+              id="btn-download-csv"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white text-slate-700 border border-slate-300 text-xs font-semibold hover:bg-slate-100 transition-colors cursor-pointer"
+            >
+              Download CSV
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Body: Sidebar + Chart -->
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <!-- Metric Selector Sidebar -->
+        <aside class="lg:col-span-3 border-b lg:border-b-0 lg:border-r border-slate-200 p-4 sm:p-5 bg-white">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Select Metrics
+            </h2>
+            <div class="flex gap-2 text-xs">
+              <button id="btn-select-all" type="button" class="text-brand-700 hover:underline font-medium cursor-pointer">
+                All
+              </button>
+              <span class="text-slate-300">|</span>
+              <button id="btn-clear-all" type="button" class="text-slate-500 hover:text-slate-800 hover:underline font-medium cursor-pointer">
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <div id="metric-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2"></div>
+
+          <p class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500 leading-relaxed">
+            <strong>Tip:</strong> Selecting both count (#) and dollar ($) metrics automatically activates a dual-axis comparison.
+          </p>
+        </aside>
+
+        <!-- Chart Canvas Area -->
+        <div class="lg:col-span-9 p-4 sm:p-6 flex flex-col">
+          <div class="relative w-full h-[380px] sm:h-[480px]">
+            <div
+              id="chart-status"
+              class="absolute inset-0 flex items-center justify-center text-sm text-slate-500 italic bg-white/80 z-10"
+            >
+              Loading RBA credit card data...
+            </div>
+            <canvas id="credit-chart"></canvas>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500">
+            <span>
+              Source: <a id="source-link" href="https://www.rba.gov.au/statistics/tables/" target="_blank" rel="noopener noreferrer" class="underline hover:text-brand-900">Reserve Bank of Australia (Table C1.2)</a>
+            </span>
+            <span>Free to republish with attribution to aussieinsights.com.au</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import '../scripts/credit-cards.ts';
+</script>
