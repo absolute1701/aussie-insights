@@ -1,4 +1,4 @@
-﻿import { defineCollection, z } from 'astro:content';
+import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 const blog = defineCollection({
@@ -7,7 +7,7 @@ const blog = defineCollection({
     title: z.string(),
     pubDate: z.coerce.date(),
     summary: z.string(),
-    category: z.enum(['Rates & RBA', 'Inflation', 'Housing', 'Credit & Cash', 'Markets']).default('Markets'),
+    category: z.enum(['Rates & RBA', 'Inflation', 'Housing', 'Credit & Cash', 'Markets', 'Consumer']).default('Markets', 'Consumer'),
     heroImage: z.string().optional(),
     draft: z.boolean().default(false),
   }),
