@@ -1,8 +1,8 @@
-name: Update RBA Data
+name: Update RBA & ABS Data
 
 on:
   schedule:
-    # Runs daily at 02:00 UTC (1:00 PM AEDT / 12:00 PM AEST), right after RBA 11:30 AM releases
+    # Runs daily at 02:00 UTC (1:00 PM AEDT / 12:00 PM AEST), right after 11:30 AM releases
     - cron: '0 2 * * *'
   workflow_dispatch: # Adds a manual "Run workflow" button in GitHub
 
@@ -25,21 +25,22 @@ jobs:
       - name: Install Python dependencies
         run: pip install requests openpyxl
 
-      - name: Run RBA data fetchers
+      - name: Run RBA & ABS data fetchers
         run: |
           python scripts/fetch_rba_credit_cards.py
           python scripts/fetch_rba_atms.py
           python scripts/fetch_rba_inflation_wages.py
+          python scripts/fetch_abs_cpi_categories.py
 
-      - name: Commit and push only if actual RBA data changed
+      - name: Commit and push only if actual data changed
         run: |
           if git diff --ignore-matching-lines="updatedAt" --quiet public/data/; then
-            echo "No new RBA data released today."
+            echo "No new RBA or ABS data released today."
             exit 0
           fi
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/data/
-          git commit -m "Auto-update RBA datasets ($(date -u +'%Y-%m-%d'))"
+          git commit -m "Auto-update RBA & ABS datasets ($(date -u +'%Y-%m-%d'))"
           git push

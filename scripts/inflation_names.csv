@@ -1,0 +1,134 @@
+Original,Name,Category,Include
+Index Numbers ;  All groups CPI ;  Australia ;,All groups CPI,,
+Index Numbers ;  Food and non-alcoholic beverages ;  Australia ;,Food and non-alcoholic beverages,Groceries - General,No
+Index Numbers ;  Bread and cereal products ;  Australia ;,Bread and cereal products,Groceries - General,No
+Index Numbers ;  Bread ;  Australia ;,Bread,Groceries - General,Yes
+Index Numbers ;  Cakes and biscuits ;  Australia ;,Cakes and biscuits,Groceries - General,Yes
+Index Numbers ;  Breakfast cereals ;  Australia ;,Breakfast cereals,Groceries - General,Yes
+Index Numbers ;  Other cereal products ;  Australia ;,Other cereal products,Groceries - General,No
+Index Numbers ;  Meat and seafoods ;  Australia ;,Meat and seafoods,Groceries - Meats,Yes
+Index Numbers ;  Beef and veal ;  Australia ;,Beef and veal,Groceries - Meats,Yes
+Index Numbers ;  Pork ;  Australia ;,Pork,Groceries - Meats,Yes
+Index Numbers ;  Lamb and goat ;  Australia ;,Lamb and goat,Groceries - Meats,Yes
+Index Numbers ;  Poultry ;  Australia ;,Poultry,Groceries - Meats,Yes
+Index Numbers ;  Other meats ;  Australia ;,Other meats,Groceries - Meats,Yes
+Index Numbers ;  Fish and other seafood ;  Australia ;,Fish and other seafood,Groceries - Meats,Yes
+Index Numbers ;  Dairy and related products ;  Australia ;,Dairy and related products,Groceries - Dairy,Yes
+Index Numbers ;  Milk ;  Australia ;,Milk,Groceries - Dairy,Yes
+Index Numbers ;  Cheese ;  Australia ;,Cheese,Groceries - Dairy,Yes
+Index Numbers ;  Ice cream and other dairy products ;  Australia ;,Ice cream and other dairy products,Groceries - Dairy,Yes
+Index Numbers ;  Fruit and vegetables ;  Australia ;,Fruit and vegetables,Groceries - Fruit & Veg,No
+Index Numbers ;  Fruit ;  Australia ;,Fruit,Groceries - Fruit & Veg,Yes
+Index Numbers ;  Vegetables ;  Australia ;,Vegetables,Groceries - Fruit & Veg,Yes
+Index Numbers ;  Food products n.e.c. ;  Australia ;,Food products n.e.c.,Groceries - General,No
+Index Numbers ;  Eggs ;  Australia ;,Eggs,Groceries - General,Yes
+"Index Numbers ;  Jams, honey and spreads ;  Australia ;","Jams, honey and spreads",Groceries - General,Yes
+Index Numbers ;  Food additives and condiments ;  Australia ;,Food additives and condiments,Groceries - General,Yes
+Index Numbers ;  Oils and fats ;  Australia ;,Oils and fats,Groceries - General,Yes
+Index Numbers ;  Snacks and confectionery ;  Australia ;,Snacks and confectionery,Groceries - General,Yes
+Index Numbers ;  Other food products n.e.c. ;  Australia ;,Other food products n.e.c.,Groceries - General,No
+Index Numbers ;  Non-alcoholic beverages ;  Australia ;,Non-alcoholic beverages,Groceries - Beverages,Yes
+"Index Numbers ;  Coffee, tea and cocoa ;  Australia ;","Coffee, tea and cocoa",Groceries - Beverages,Yes
+"Index Numbers ;  Waters, soft drinks and juices ;  Australia ;","Waters, soft drinks and juices",Groceries - Beverages,Yes
+Index Numbers ;  Meals out and take away foods ;  Australia ;,Meals out and take away foods,Eating out,Yes
+Index Numbers ;  Restaurant meals ;  Australia ;,Restaurant meals,Eating out,Yes
+Index Numbers ;  Take away and fast foods ;  Australia ;,Take away and fast foods,Eating out,Yes
+Index Numbers ;  Alcohol and tobacco ;  Australia ;,Alcohol and tobacco,Alcohol and tobacco,No
+Index Numbers ;  Alcoholic beverages ;  Australia ;,Alcoholic beverages,Alcohol and tobacco,Yes
+Index Numbers ;  Spirits ;  Australia ;,Spirits,Alcohol and tobacco,Yes
+Index Numbers ;  Wine ;  Australia ;,Wine,Alcohol and tobacco,Yes
+Index Numbers ;  Beer ;  Australia ;,Beer,Alcohol and tobacco,Yes
+Index Numbers ;  Tobacco ;  Australia ;,Tobacco,Alcohol and tobacco,Yes
+Index Numbers ;  Tobacco ;  Australia ;,Tobacco,Alcohol and tobacco,No
+Index Numbers ;  Clothing and footwear ;  Australia ;,Clothing and footwear,Clothing,No
+Index Numbers ;  Garments ;  Australia ;,Garments,Clothing,Yes
+Index Numbers ;  Garments for men ;  Australia ;,Garments for men,Clothing,Yes
+Index Numbers ;  Garments for women ;  Australia ;,Garments for women,Clothing,Yes
+Index Numbers ;  Garments for infants and children ;  Australia ;,Garments for infants and children,Clothing,Yes
+Index Numbers ;  Footwear ;  Australia ;,Footwear,Clothing,No
+Index Numbers ;  Footwear for men ;  Australia ;,Footwear for men,Clothing,Yes
+Index Numbers ;  Footwear for women ;  Australia ;,Footwear for women,Clothing,Yes
+Index Numbers ;  Footwear for infants and children ;  Australia ;,Footwear for infants and children,Clothing,Yes
+Index Numbers ;  Accessories and clothing services ;  Australia ;,Accessories and clothing services,Clothing,No
+Index Numbers ;  Accessories ;  Australia ;,Accessories,Clothing,Yes
+"Index Numbers ;  Cleaning, repair and hire of clothing and footwear ;  Australia ;","Cleaning, repair and hire of clothing and footwear",Clothing,Yes
+Index Numbers ;  Housing ;  Australia ;,Housing,Housing,Yes
+Index Numbers ;  Rents ;  Australia ;,Rents,Housing,Yes
+Index Numbers ;  Rents ;  Australia ;,Rents,Housing,No
+Index Numbers ;  New dwelling purchase by owner-occupiers ;  Australia ;,New dwelling purchase by owner-occupiers,Housing,Yes
+Index Numbers ;  New dwelling purchase by owner-occupiers ;  Australia ;,New dwelling purchase by owner-occupiers,Housing,No
+Index Numbers ;  Other housing ;  Australia ;,Other housing,Housing,No
+Index Numbers ;  Maintenance and repair of the dwelling ;  Australia ;,Maintenance and repair of the dwelling,Housing,Yes
+Index Numbers ;  Property rates and charges ;  Australia ;,Property rates and charges,Housing,Yes
+Index Numbers ;  Utilities ;  Australia ;,Utilities,Utilities,Yes
+Index Numbers ;  Water and sewerage ;  Australia ;,Water and sewerage,Utilities,Yes
+Index Numbers ;  Electricity ;  Australia ;,Electricity,Utilities,Yes
+Index Numbers ;  Gas and other household fuels ;  Australia ;,Gas and other household fuels,Utilities,Yes
+"Index Numbers ;  Furnishings, household equipment and services ;  Australia ;","Furnishings, household equipment and services",Furniture and furnishings,Yes
+Index Numbers ;  Furniture and furnishings ;  Australia ;,Furniture and furnishings,Furniture and furnishings,No
+Index Numbers ;  Furniture ;  Australia ;,Furniture,Furniture and furnishings,Yes
+Index Numbers ;  Carpets and other floor coverings ;  Australia ;,Carpets and other floor coverings,Furniture and furnishings,Yes
+Index Numbers ;  Household textiles ;  Australia ;,Household textiles,Furniture and furnishings,Yes
+Index Numbers ;  Household textiles ;  Australia ;,Household textiles,Furniture and furnishings,No
+"Index Numbers ;  Household appliances, utensils and tools ;  Australia ;","Household appliances, utensils and tools",Household,Yes
+Index Numbers ;  Major household appliances ;  Australia ;,Major household appliances,Household,Yes
+Index Numbers ;  Small electric household appliances ;  Australia ;,Small electric household appliances,Household,Yes
+"Index Numbers ;  Glassware, tableware and household utensils ;  Australia ;","Glassware, tableware and household utensils",Household,Yes
+Index Numbers ;  Tools and equipment for house and garden ;  Australia ;,Tools and equipment for house and garden,Household,Yes
+Index Numbers ;  Non-durable household products ;  Australia ;,Non-durable household products,Household,Yes
+Index Numbers ;  Cleaning and maintenance products ;  Australia ;,Cleaning and maintenance products,Household,Yes
+Index Numbers ;  Personal care products ;  Australia ;,Personal care products,Household,Yes
+Index Numbers ;  Other non-durable household products ;  Australia ;,Other non-durable household products,Household,No
+Index Numbers ;  Domestic and household services ;  Australia ;,Domestic and household services,Household,Yes
+Index Numbers ;  Child care ;  Australia ;,Child care,Household,Yes
+Index Numbers ;  Hairdressing and personal grooming services ;  Australia ;,Hairdressing and personal grooming services,Household,Yes
+Index Numbers ;  Other household services ;  Australia ;,Other household services,Household,No
+Index Numbers ;  Health ;  Australia ;,Health,Health,Yes
+"Index Numbers ;  Medical products, appliances and equipment ;  Australia ;","Medical products, appliances and equipment",Health,Yes
+Index Numbers ;  Pharmaceutical products ;  Australia ;,Pharmaceutical products,Health,Yes
+Index Numbers ;  Therapeutic appliances and equipment ;  Australia ;,Therapeutic appliances and equipment,Health,Yes
+"Index Numbers ;  Medical, dental and hospital services ;  Australia ;","Medical, dental and hospital services",Health,Yes
+Index Numbers ;  Medical and hospital services ;  Australia ;,Medical and hospital services,Health,Yes
+Index Numbers ;  Dental services ;  Australia ;,Dental services,Health,Yes
+Index Numbers ;  Transport ;  Australia ;,Transport,Transport,Yes
+Index Numbers ;  Private motoring ;  Australia ;,Private motoring,Transport,Yes
+Index Numbers ;  Motor vehicles ;  Australia ;,Motor vehicles,Transport,Yes
+Index Numbers ;  Spare parts and accessories for motor vehicles ;  Australia ;,Spare parts and accessories for motor vehicles,Transport,Yes
+Index Numbers ;  Automotive fuel ;  Australia ;,Automotive fuel,Transport,Yes
+Index Numbers ;  Maintenance and repair of motor vehicles ;  Australia ;,Maintenance and repair of motor vehicles,Transport,Yes
+Index Numbers ;  Other services in respect of motor vehicles ;  Australia ;,Other services in respect of motor vehicles,Transport,No
+Index Numbers ;  Urban transport fares ;  Australia ;,Urban transport fares,Transport,Yes
+Index Numbers ;  Urban transport fares ;  Australia ;,Urban transport fares,Transport,No
+Index Numbers ;  Communication ;  Australia ;,Communication,Comms & Post,Yes
+Index Numbers ;  Communication ;  Australia ;,Communication,Comms & Post,No
+Index Numbers ;  Postal services ;  Australia ;,Postal services,Comms & Post,Yes
+Index Numbers ;  Telecommunication equipment and services ;  Australia ;,Telecommunication equipment and services,Comms & Post,Yes
+Index Numbers ;  Recreation and culture ;  Australia ;,Recreation and culture,Sports & Recreation,Yes
+"Index Numbers ;  Audio, visual and computing equipment and services ;  Australia ;","Audio, visual and computing equipment and services",Other,No
+"Index Numbers ;  Audio, visual and computing equipment ;  Australia ;","Audio, visual and computing equipment",Other,Yes
+"Index Numbers ;  Audio, visual and computing media and services ;  Australia ;","Audio, visual and computing media and services",Other,No
+"Index Numbers ;  Newspapers, books and stationery ;  Australia ;","Newspapers, books and stationery",Books & Newspapers,Yes
+Index Numbers ;  Books ;  Australia ;,Books,Books & Newspapers,Yes
+"Index Numbers ;  Newspapers, magazines and stationery ;  Australia ;","Newspapers, magazines and stationery",Books & Newspapers,No
+Index Numbers ;  Holiday travel and accommodation ;  Australia ;,Holiday travel and accommodation,Travel,No
+Index Numbers ;  Domestic holiday travel and accommodation ;  Australia ;,Domestic holiday travel and accommodation,Travel,Yes
+Index Numbers ;  International holiday travel and accommodation ;  Australia ;,International holiday travel and accommodation,Travel,Yes
+"Index Numbers ;  Other recreation, sport and culture ;  Australia ;","Other recreation, sport and culture",Travel,No
+"Index Numbers ;  Equipment for sports, camping and open-air recreation ;  Australia ;","Equipment for sports, camping and open-air recreation",Other,Yes
+"Index Numbers ;  Games, toys and hobbies ;  Australia ;","Games, toys and hobbies",Other,Yes
+Index Numbers ;  Pets and related products ;  Australia ;,Pets and related products,Other,Yes
+Index Numbers ;  Veterinary and other services for pets ;  Australia ;,Veterinary and other services for pets,Other,Yes
+Index Numbers ;  Sports participation ;  Australia ;,Sports participation,Sports & Recreation,Yes
+"Index Numbers ;  Other recreational, sporting and cultural services ;  Australia ;","Other recreational, sporting and cultural services",Sports & Recreation,No
+Index Numbers ;  Education ;  Australia ;,Education,Education,Yes
+Index Numbers ;  Education ;  Australia ;,Education,Education,No
+Index Numbers ;  Preschool and primary education ;  Australia ;,Preschool and primary education,Education,Yes
+Index Numbers ;  Secondary education ;  Australia ;,Secondary education,Education,Yes
+Index Numbers ;  Tertiary education ;  Australia ;,Tertiary education,Education,Yes
+Index Numbers ;  Insurance and financial services ;  Australia ;,Insurance and financial services,Other,No
+Index Numbers ;  Insurance ;  Australia ;,Insurance,Other,Yes
+Index Numbers ;  Insurance ;  Australia ;,Insurance,Other,No
+Index Numbers ;  Financial services ;  Australia ;,Financial services,Other,Yes
+Index Numbers ;  Deposit and loan facilities (direct charges) ;  Australia ;,Deposit and loan facilities (direct charges),Other,No
+Index Numbers ;  Other financial services ;  Australia ;,Other financial services,Other,No
+WPI Data,Wages (Quarterly Index ;  Total hourly rates of pay excluding bonuses ;  Australia ;  Private and Public ;  All industries),Wages,Yes

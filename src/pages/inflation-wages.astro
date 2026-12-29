@@ -4,20 +4,20 @@ import Layout from '../layouts/Layout.astro';
 
 <Layout
   title="Australian Inflation & Wage Growth Tracker | Aussie Insights"
-  description="Interactive Australian CPI inflation, RBA trimmed mean, Wage Price Index (WPI), and real wage growth tracker using official RBA and ABS data."
+  description="Interactive Australian CPI inflation, RBA trimmed mean, Wage Price Index (WPI), real wage growth, and 100-item ABS category explorer."
 >
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
     <!-- Page Header -->
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-200">
       <div>
         <span class="text-xs font-semibold uppercase tracking-widest text-brand-700">
-          RBA Tables G1 & H4 · Quarterly ABS Data
+          RBA Tables G1 & H4 · ABS CPI Table 3 & WPI
         </span>
         <h1 class="mt-1.5 font-serif text-3xl sm:text-4xl font-bold text-slate-900">
           Australian Inflation & Wage Growth
         </h1>
         <p class="mt-2 text-sm sm:text-base text-slate-600 max-w-2xl">
-          Compare headline CPI and RBA underlying inflation against the Wage Price Index to see whether Australian wages are beating the cost of living.
+          Track headline inflation against wages, or drill into 100 individual ABS product categories re-indexed to 100 to see what is driving your cost of living.
         </p>
       </div>
       <div class="shrink-0">
@@ -31,7 +31,7 @@ import Layout from '../layouts/Layout.astro';
       </div>
     </div>
 
-    <!-- Live KPI Summary Row -->
+    <!-- Live Headline KPI Summary Row -->
     <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
         <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Headline Inflation (CPI)</div>
@@ -70,11 +70,31 @@ import Layout from '../layouts/Layout.astro';
       </div>
     </div>
 
-    <!-- Main Interactive Dashboard -->
-    <div class="mt-6 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-      <!-- Top Control Bar -->
+    <!-- Two-Tab Switcher -->
+    <div class="mt-6 flex flex-wrap gap-2 border-b border-slate-200" role="tablist">
+      <button
+        id="tab-btn-headline"
+        type="button"
+        role="tab"
+        aria-selected="true"
+        class="px-4 py-2.5 text-sm font-semibold border-b-2 border-brand-900 text-brand-900 transition-colors cursor-pointer"
+      >
+        Headline CPI vs. Wages (YoY %)
+      </button>
+      <button
+        id="tab-btn-categories"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        class="px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition-colors cursor-pointer"
+      >
+        Category Explorer (Re-indexed to 100)
+      </button>
+    </div>
+
+    <!-- TAB 1: Headline CPI vs Wages -->
+    <div id="tab-panel-headline" class="mt-5 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
       <div class="p-4 sm:p-5 bg-slate-50/80 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <!-- Timeframe Quick Pills -->
         <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Timeframe presets">
           <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 mr-1.5">Range:</span>
           {['3Y', '5Y', '10Y', '20Y', 'ALL'].map((range) => (
@@ -88,7 +108,6 @@ import Layout from '../layouts/Layout.astro';
           ))}
         </div>
 
-        <!-- Exact Date Dropdowns & Export Buttons -->
         <div class="flex flex-wrap items-center gap-3">
           <div class="flex items-center gap-2 text-xs font-semibold text-slate-700">
             <label class="flex items-center gap-1.5">
@@ -128,33 +147,24 @@ import Layout from '../layouts/Layout.astro';
         </div>
       </div>
 
-      <!-- Body: Sidebar + Chart -->
       <div class="grid grid-cols-1 lg:grid-cols-12">
-        <!-- Metric Selector Sidebar -->
         <aside class="lg:col-span-3 border-b lg:border-b-0 lg:border-r border-slate-200 p-4 sm:p-5 bg-white">
           <div class="flex items-center justify-between mb-3">
-            <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500">
-              Select Metrics
-            </h2>
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Select Metrics</h2>
             <div class="flex gap-2 text-xs">
-              <button id="btn-select-all" type="button" class="text-brand-700 hover:underline font-medium cursor-pointer">
-                All
-              </button>
+              <button id="btn-select-all" type="button" class="text-brand-700 hover:underline font-medium cursor-pointer">All</button>
               <span class="text-slate-300">|</span>
-              <button id="btn-clear-all" type="button" class="text-slate-500 hover:text-slate-800 hover:underline font-medium cursor-pointer">
-                Clear
-              </button>
+              <button id="btn-clear-all" type="button" class="text-slate-500 hover:text-slate-800 hover:underline font-medium cursor-pointer">Clear</button>
             </div>
           </div>
 
           <div id="metric-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2"></div>
 
           <p class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500 leading-relaxed">
-            <strong>Note:</strong> Real wage growth is calculated as annual WPI minus annual headline CPI. Values above 0% indicate wages are growing faster than inflation.
+            <strong>Note:</strong> Real wage growth is annual WPI minus annual headline CPI. Values above 0% mean wages are growing faster than inflation.
           </p>
         </aside>
 
-        <!-- Chart Canvas Area -->
         <div class="lg:col-span-9 p-4 sm:p-6 flex flex-col">
           <div class="relative w-full h-[380px] sm:h-[480px]">
             <div
@@ -171,6 +181,108 @@ import Layout from '../layouts/Layout.astro';
               Source: <a href="https://www.rba.gov.au/statistics/tables/" target="_blank" rel="noopener noreferrer" class="underline hover:text-brand-900">Reserve Bank of Australia (Tables G1 & H4) / ABS</a>
             </span>
             <span>Free to republish with attribution to aussieinsights.com.au</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: Category Explorer (Re-indexed to 100) -->
+    <div id="tab-panel-categories" class="hidden mt-5 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+      <div class="p-4 sm:p-5 bg-slate-50/80 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <h2 id="cat-view-title" class="font-serif text-xl font-bold text-slate-900">Groceries - General</h2>
+          <p class="text-xs text-slate-600 mt-0.5">
+            Every product category starts at a baseline of <strong>100</strong>. Click any line or legend item to highlight it.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="flex items-center gap-2 text-xs font-semibold text-slate-700">
+            <label class="flex items-center gap-1.5">
+              <span>Start</span>
+              <select
+                id="cat-start-date"
+                class="num rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 cursor-pointer"
+              ></select>
+            </label>
+            <label class="flex items-center gap-1.5">
+              <span>End</span>
+              <select
+                id="cat-end-date"
+                class="num rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 cursor-pointer"
+              ></select>
+            </label>
+          </div>
+
+          <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-900 bg-brand-50 border border-emerald-200 px-2.5 py-1.5 rounded-md cursor-pointer">
+            <input id="cat-rebase-toggle" type="checkbox" class="accent-brand-600 cursor-pointer" />
+            <span>Rebase to 100 at Start</span>
+          </label>
+
+          <button
+            id="cat-reset-range"
+            type="button"
+            class="px-2.5 py-1.5 rounded-md bg-white text-slate-700 border border-slate-300 text-xs font-semibold hover:bg-slate-100 transition-colors cursor-pointer"
+          >
+            Reset Range
+          </button>
+
+          <button
+            id="cat-clear-highlights"
+            type="button"
+            class="px-2.5 py-1.5 rounded-md bg-white text-slate-700 border border-slate-300 text-xs font-semibold hover:bg-slate-100 transition-colors cursor-pointer"
+          >
+            Clear Highlights
+          </button>
+
+          <button
+            id="cat-download-png"
+            type="button"
+            class="px-3 py-1.5 rounded-md bg-brand-900 text-white text-xs font-semibold hover:bg-brand-700 transition-colors cursor-pointer"
+          >
+            PNG
+          </button>
+
+          <button
+            id="cat-download-csv"
+            type="button"
+            class="px-3 py-1.5 rounded-md bg-white text-slate-700 border border-slate-300 text-xs font-semibold hover:bg-slate-100 transition-colors cursor-pointer"
+          >
+            CSV
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <aside class="lg:col-span-3 border-b lg:border-b-0 lg:border-r border-slate-200 p-4 sm:p-5 bg-white">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Categories</h3>
+            <div class="flex gap-2 text-xs">
+              <button id="cat-select-all" type="button" class="text-brand-700 hover:underline font-medium cursor-pointer">Select All</button>
+              <span class="text-slate-300">|</span>
+              <button id="cat-clear-all" type="button" class="text-slate-500 hover:text-slate-800 hover:underline font-medium cursor-pointer">Clear All</button>
+            </div>
+          </div>
+
+          <div id="cat-sidebar-list" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1.5 max-h-[480px] overflow-y-auto pr-1"></div>
+        </aside>
+
+        <div class="lg:col-span-9 p-4 sm:p-6 flex flex-col">
+          <div class="relative w-full h-[420px] sm:h-[520px]">
+            <div
+              id="cat-chart-status"
+              class="absolute inset-0 flex items-center justify-center text-sm text-slate-500 italic bg-white/80 z-10"
+            >
+              Loading ABS category data...
+            </div>
+            <canvas id="cat-chart"></canvas>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500">
+            <span>
+              Source: <a href="https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/latest-release" target="_blank" rel="noopener noreferrer" class="underline hover:text-brand-900">Australian Bureau of Statistics (CPI Table 3 & WPI Table 1)</a>
+            </span>
+            <span>Click any line or legend entry to highlight it · Free to republish with attribution</span>
           </div>
         </div>
       </div>
