@@ -1,10 +1,9 @@
-name: Update RBA & ABS Data
+﻿name: Update RBA & ABS Data
 
 on:
   schedule:
-    # Runs daily at 02:00 UTC (1:00 PM AEDT / 12:00 PM AEST), right after 11:30 AM releases
     - cron: '0 2 * * *'
-  workflow_dispatch: # Adds a manual "Run workflow" button in GitHub
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -15,10 +14,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
       - name: Set up Python
-        uses: uses: actions/setup-python@v7
+        uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
