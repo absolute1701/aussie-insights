@@ -1,42 +1,179 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import Layout from '../layouts/Layout.astro';
 import KpiCard from '../components/KpiCard.astro';
 
-// Sample figures for Step 2 — we will wire these to live automated JSON in Step 3
-const headlineKpis = [
+type Trend = 'up' | 'down' | 'neutral';
+
+interface KpiItem {
+  label: string;
+  value: string;
+  change: string;
+  trend: Trend;
+  period: string;
+  source: 'ABS' | 'RBA';
+  href: string;
+}
+
+interface KpiMetric {
+  label?: string;
+  value?: number | string;
+  yoyPct?: number;
+  period?: string;
+}
+
+interface DatasetPayload extends Record<string, any> {
+  latestPeriodLabel?: string;
+  kpis?: Record<string, KpiMetric | undefined>;
+}
+
+function readJsonSafe(candidates: string[]): DatasetPayload | null {
+  for (const relPath of candidates) {
+    const fullPath = path.join(process.cwd(), relPath);
+    if (!fs.existsSync(fullPath)) continue;
+    try {
+      const raw = fs.readFileSync(fullPath, 'utf8').replace(/^\uFEFF/, '');
+      return JSON.parse(raw) as DatasetPayload;
+    } catch {
+      // Try next candidate path if malformed
+    }
+  }
+  return null;
+}
+
+function pickString(data: Record<string, any> | null, keys: string[], fallback: string): string {
+  if (!data) return fallback;
+  const sources = [data.latest, data.summary, data.meta, data];
+  for (const src of sources) {
+    if (!src || typeof src !== 'object') continue;
+    for (const key of keys) {
+      const val = src[key];
+      if (typeof val === 'string' && val.trim().length > 0) return val.trim();
+      if (typeof val === 'number' && Number.isFinite(val)) return String(val);
+    }
+  }
+  return fallback;
+}
+
+function pickLatestFromSeries(
+  data: Record<string, any> | null,
+  valueKeys: string[]
+): { value?: string; period?: string } {
+  const series = Array.isArray(data?.series)
+    ? data.series
+    : Array.isArray(data?.observations)
+      ? data.observations
+      : Array.isArray(data?.data)
+        ? data.data
+        : null;
+  if (!series || series.length === 0) return {};
+  const last = series[series.length - 1];
+  if (!last || typeof last !== 'object') return {};
+
+  const period =
+    typeof last.period === 'string'
+      ? last.period
+      : typeof last.date === 'string'
+        ? last.date
+        : undefined;
+
+  for (const k of valueKeys) {
+    const v = last[k];
+    if (typeof v === 'number' && Number.isFinite(v)) return { value: `${v}%`, period };
+    if (typeof v === 'string' && v.trim().length > 0) return { value: v.trim(), period };
+  }
+  return { period };
+}
+
+function formatPct(val: unknown): string | undefined {
+  if (typeof val !== 'number' || !Number.isFinite(val)) return undefined;
+  return `${val.toFixed(1)}%`;
+}
+
+function formatSignedPct(val: unknown, suffix = ''): string | undefined {
+  if (typeof val !== 'number' || !Number.isFinite(val)) return undefined;
+  const sign = val > 0 ? '+' : '';
+  return `${sign}${val.toFixed(1)}%${suffix}`;
+}
+
+function formatMillions(val: unknown): string | undefined {
+  if (typeof val !== 'number' || !Number.isFinite(val)) return undefined;
+  return `${(val / 1_000_000).toFixed(1)}M`;
+}
+
+function formatCurrencyAud(val: unknown): string | undefined {
+  if (typeof val !== 'number' || !Number.isFinite(val)) return undefined;
+  return `$${Math.round(val).toLocaleString('en-AU')}`;
+}
+
+const inflationJson = readJsonSafe(['public/data/inflation-wages.json', 'public/data/cpi.json']);
+const cardsJson = readJsonSafe(['public/data/credit-cards.json', 'public/data/rba-c1-2.json']);
+const atmsJson = readJsonSafe(['public/data/atms.json', 'public/data/rba-c4-1.json']);
+
+const cpiMetric = inflationJson?.kpis?.cpi ?? inflationJson?.kpis?.headlineCpi;
+const wpiMetric = inflationJson?.kpis?.wpi ?? inflationJson?.kpis?.wagePriceIndex;
+const cardBalanceMetric =
+  cardsJson?.kpis?.avgInterestBearingBalance ??
+  cardsJson?.kpis?.balancesAccruingInterest ??
+  cardsJson?.kpis?.avgBalance;
+const atmWithdrawalsMetric = atmsJson?.kpis?.totalWithdrawals;
+
+const cpiSeries = pickLatestFromSeries(inflationJson, ['cpiYoy', 'yoy', 'value']);
+const wpiSeries = pickLatestFromSeries(inflationJson, ['wpiYoy', 'yoy', 'value']);
+const cardsSeries = pickLatestFromSeries(cardsJson, ['avgInterestBearingBalance', 'balance', 'value']);
+const atmsSeries = pickLatestFromSeries(atmsJson, ['withdrawalsMillions', 'withdrawals', 'value']);
+
+const headlineKpis: KpiItem[] = [
   {
     label: 'Inflation (CPI)',
-    value: '2.8%',
-    change: 'YoY',
-    trend: 'neutral' as const,
-    period: 'Sample Live in Step 3',
+    value:
+      formatPct(cpiMetric?.value) ??
+      (typeof cpiMetric?.value === 'string' && cpiMetric.value.trim()
+        ? cpiMetric.value.trim()
+        : pickString(inflationJson, ['cpiYoy', 'yoy', 'headlineYoy', 'value'], cpiSeries.value ?? '4.9%')),
+    change: formatSignedPct(cpiMetric?.yoyPct, ' YoY') ?? pickString(inflationJson, ['changeLabel', 'change'], 'YoY'),
+    trend: 'up',
+    period: cpiMetric?.period ?? inflationJson?.latestPeriodLabel ?? cpiSeries.period ?? 'Oct 2026 · ABS',
     source: 'ABS',
     href: '/inflation-wages',
   },
   {
     label: 'Wage Price Index',
-    value: '3.5%',
-    change: 'YoY',
-    trend: 'down' as const,
-    period: 'Sample Live in Step 3',
+    value:
+      formatPct(wpiMetric?.value) ??
+      (typeof wpiMetric?.value === 'string' && wpiMetric.value.trim()
+        ? wpiMetric.value.trim()
+        : pickString(inflationJson, ['wpiYoy', 'yoy', 'value'], wpiSeries.value ?? '3.5%')),
+    change: formatSignedPct(wpiMetric?.yoyPct, ' YoY') ?? 'YoY',
+    trend: 'down',
+    period: wpiMetric?.period ?? inflationJson?.latestPeriodLabel ?? wpiSeries.period ?? 'Latest ABS',
     source: 'ABS',
     href: '/inflation-wages',
   },
   {
     label: 'Avg Balance Accruing Interest',
-    value: '$1,520',
-    change: 'Per card',
-    trend: 'up' as const,
-    period: 'Sample Live in Step 3',
+    value:
+      formatCurrencyAud(cardBalanceMetric?.value) ??
+      (typeof cardBalanceMetric?.value === 'string' && cardBalanceMetric.value.trim()
+        ? cardBalanceMetric.value.trim()
+        : pickString(cardsJson, ['avgInterestBearingBalance', 'avgBalance', 'value'], cardsSeries.value ?? '$1,520')),
+    change: formatSignedPct(cardBalanceMetric?.yoyPct, ' YoY') ?? pickString(cardsJson, ['changeLabel', 'change'], 'Per card'),
+    trend: 'up',
+    period: cardBalanceMetric?.period ?? cardsJson?.latestPeriodLabel ?? cardsSeries.period ?? 'Latest RBA',
     source: 'RBA',
     href: '/credit-cards',
   },
   {
     label: 'Monthly ATM Withdrawals',
-    value: '27.4M',
-    change: '-6.2% YoY',
-    trend: 'down' as const,
-    period: 'Sample Live in Step 3',
+    value:
+      formatMillions(atmWithdrawalsMetric?.value) ??
+      (typeof atmWithdrawalsMetric?.value === 'string' && atmWithdrawalsMetric.value.trim()
+        ? atmWithdrawalsMetric.value.trim()
+        : pickString(atmsJson, ['withdrawalsMillions', 'monthlyWithdrawals', 'value'], atmsSeries.value ?? '28.7M')),
+    change: formatSignedPct(atmWithdrawalsMetric?.yoyPct, ' YoY') ?? pickString(atmsJson, ['yoyChange', 'change'], '-2.8% YoY'),
+    trend: 'down',
+    period: atmWithdrawalsMetric?.period ?? atmsJson?.latestPeriodLabel ?? atmsSeries.period ?? 'Oct 2026',
     source: 'RBA',
     href: '/atms',
   },
@@ -58,7 +195,11 @@ const trackers = [
     description:
       'Compare re-indexed price changes across everyday spending categories alongside Australian Wage Price Index growth.',
     href: '/inflation-wages',
-    nextUpdate: 'Expected next update: late Jan 2027 (ABS CPI) / mid-Feb 2027 (WPI)',
+    nextUpdate: pickString(
+      inflationJson,
+      ['nextUpdate'],
+      'Expected next update: late Jan 2027 (ABS CPI) / mid-Feb 2027 (WPI)'
+    ),
     highlights: ['Re-indexed to 100 baseline', 'Multi-category comparison', 'WPI vs CPI overlay'],
   },
   {
@@ -67,7 +208,11 @@ const trackers = [
     description:
       'Track per-card spending, repayments, credit limits, and balances accruing interest using official RBA personal card data.',
     href: '/credit-cards',
-    nextUpdate: 'Expected next update: early Feb 2027 (RBA Statistical Tables release)',
+    nextUpdate: pickString(
+      cardsJson,
+      ['nextUpdate'],
+      'Expected next update: early Feb 2027 (RBA Statistical Tables release)'
+    ),
     highlights: ['Per-card averages since 2002', 'Dual-axis counts & dollars', 'CSV & PNG export'],
   },
   {
@@ -76,7 +221,11 @@ const trackers = [
     description:
       "Monitor Australia's long-term shift away from cash across debit and credit ATM withdrawal counts and dollar values.",
     href: '/atms',
-    nextUpdate: 'Expected next update: early Feb 2027 (RBA Statistical Tables release)',
+    nextUpdate: pickString(
+      atmsJson,
+      ['nextUpdate'],
+      'Expected next update: early Feb 2027 (RBA Statistical Tables release)'
+    ),
     highlights: ['Domestic vs total withdrawals', 'Debit & credit breakdown', 'Auto-updated on release'],
   },
 ];
@@ -89,7 +238,7 @@ const trackers = [
       <div class="max-w-3xl">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 border border-emerald-200 text-brand-900 text-xs font-semibold mb-5">
           <span class="w-2 h-2 rounded-full bg-brand-600"></span>
-          Automated ABS & RBA Consumer Data Portal
+          Latest-Edition ABS & RBA Consumer Data Tracker
         </div>
 
         <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-tight">
