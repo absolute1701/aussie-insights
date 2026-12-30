@@ -111,10 +111,21 @@ const inflationJson = readJsonSafe(['public/data/inflation-wages.json', 'public/
 const cardsJson = readJsonSafe(['public/data/credit-cards.json', 'public/data/rba-c1-2.json']);
 const atmsJson = readJsonSafe(['public/data/atms.json', 'public/data/rba-c4-1.json']);
 
-const cpiMetric = inflationJson?.kpis?.cpiYoy ?? inflationJson?.kpis?.cpi ?? inflationJson?.kpis?.headlineCpi;
-const wpiMetric = inflationJson?.kpis?.wpiYoy ?? inflationJson?.kpis?.wpi ?? inflationJson?.kpis?.wagePriceIndex;
+const monthlyCpiMetric =
+  inflationJson?.kpis?.cpiMonthlyYoy ??
+  inflationJson?.kpis?.monthlyCpiYoy ??
+  inflationJson?.kpis?.cpiMonthly;
+const cpiMetric =
+  inflationJson?.kpis?.cpiYoy ??
+  inflationJson?.kpis?.cpi ??
+  inflationJson?.kpis?.headlineCpi;
+const wpiMetric =
+  inflationJson?.kpis?.wpiYoy ??
+  inflationJson?.kpis?.wpi ??
+  inflationJson?.kpis?.wagePriceIndex;
 const cardBalanceMetric =
-  cardsJson?.kpis?.avgBalInterest ?? cardsJson?.kpis?.avgInterestBearingBalance ??
+  cardsJson?.kpis?.avgBalInterest ??
+  cardsJson?.kpis?.avgInterestBearingBalance ??
   cardsJson?.kpis?.balancesAccruingInterest ??
   cardsJson?.kpis?.avgBalance;
 const atmWithdrawalsMetric = atmsJson?.kpis?.totalWithdrawals;
@@ -126,15 +137,28 @@ const atmsSeries = pickLatestFromSeries(atmsJson, ['withdrawalsMillions', 'withd
 
 const headlineKpis: KpiItem[] = [
   {
-    label: 'Inflation (CPI)',
+    label: 'Monthly Inflation (CPI) Headline',
+    value:
+      formatPct(monthlyCpiMetric?.value) ??
+      (typeof monthlyCpiMetric?.value === 'string' && monthlyCpiMetric.value.trim()
+        ? monthlyCpiMetric.value.trim()
+        : pickString(inflationJson, ['cpiMonthlyYoy', 'monthlyCpi', 'headlineMonthlyYoy'], '4.9%')),
+    change: formatSignedPct(monthlyCpiMetric?.yoyPct, ' YoY') ?? 'YoY',
+    trend: 'up',
+    period: monthlyCpiMetric?.period ?? 'Oct 2026',
+    source: 'ABS',
+    href: '/inflation-wages',
+  },
+  {
+    label: 'Quarterly Inflation (CPI) Headline',
     value:
       formatPct(cpiMetric?.value) ??
       (typeof cpiMetric?.value === 'string' && cpiMetric.value.trim()
         ? cpiMetric.value.trim()
-        : pickString(inflationJson, ['cpiYoy', 'yoy', 'headlineYoy', 'value'], cpiSeries.value ?? '4.9%')),
+        : pickString(inflationJson, ['cpiYoy', 'yoy', 'headlineYoy', 'value'], cpiSeries.value ?? '3.9%')),
     change: formatSignedPct(cpiMetric?.yoyPct, ' YoY') ?? pickString(inflationJson, ['changeLabel', 'change'], 'YoY'),
     trend: 'up',
-    period: cpiMetric?.period ?? inflationJson?.latestPeriodLabel ?? cpiSeries.period ?? 'Oct 2026 · ABS',
+    period: cpiMetric?.period ?? inflationJson?.latestPeriodLabel ?? cpiSeries.period ?? 'Q3 2026',
     source: 'ABS',
     href: '/inflation-wages',
   },
@@ -147,7 +171,7 @@ const headlineKpis: KpiItem[] = [
         : pickString(inflationJson, ['wpiYoy', 'yoy', 'value'], wpiSeries.value ?? '3.5%')),
     change: formatSignedPct(wpiMetric?.yoyPct, ' YoY') ?? 'YoY',
     trend: 'down',
-    period: wpiMetric?.period ?? inflationJson?.latestPeriodLabel ?? wpiSeries.period ?? 'Latest ABS',
+    period: wpiMetric?.period ?? inflationJson?.latestPeriodLabel ?? wpiSeries.period ?? 'Q3 2026',
     source: 'ABS',
     href: '/inflation-wages',
   },
@@ -157,10 +181,10 @@ const headlineKpis: KpiItem[] = [
       formatCurrencyAud(cardBalanceMetric?.value) ??
       (typeof cardBalanceMetric?.value === 'string' && cardBalanceMetric.value.trim()
         ? cardBalanceMetric.value.trim()
-        : pickString(cardsJson, ['avgInterestBearingBalance', 'avgBalance', 'value'], cardsSeries.value ?? '$1,520')),
+        : pickString(cardsJson, ['avgInterestBearingBalance', 'avgBalance', 'value'], cardsSeries.value ?? '$1,322')),
     change: formatSignedPct(cardBalanceMetric?.yoyPct, ' YoY') ?? pickString(cardsJson, ['changeLabel', 'change'], 'Per card'),
     trend: 'up',
-    period: cardBalanceMetric?.period ?? cardsJson?.latestPeriodLabel ?? cardsSeries.period ?? 'Latest RBA',
+    period: cardBalanceMetric?.period ?? cardsJson?.latestPeriodLabel ?? cardsSeries.period ?? 'Oct 2026',
     source: 'RBA',
     href: '/credit-cards',
   },
@@ -266,7 +290,7 @@ const trackers = [
       </div>
 
       <!-- Above-the-Fold KPI Tiles -->
-      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         {headlineKpis.map((kpi) => <KpiCard {...kpi} />)}
       </div>
     </div>
