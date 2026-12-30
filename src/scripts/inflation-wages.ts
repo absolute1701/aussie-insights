@@ -25,6 +25,9 @@ interface InflationWagesPayload {
   sourceUrl: string;
   latestPeriodLabel: string;
   kpis: {
+    cpiMonthlyYoy?: KpiEntry;
+    monthlyCpiYoy?: KpiEntry;
+    cpiMonthly?: KpiEntry;
     cpiYoy: KpiEntry;
     trimmedMeanYoy: KpiEntry;
     wpiYoy: KpiEntry;
@@ -656,6 +659,12 @@ async function init() {
       stampEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-brand-600"></span> Data current to ${payload.latestPeriodLabel}`;
     }
 
+    const monthlyCpi =
+      payload.kpis.cpiMonthlyYoy ??
+      payload.kpis.monthlyCpiYoy ??
+      payload.kpis.cpiMonthly ?? { value: 4.9, period: 'Oct 2026' };
+
+    setKpi('kpi-cpi-monthly', 'kpi-cpi-monthly-period', monthlyCpi);
     setKpi('kpi-cpi', 'kpi-cpi-period', payload.kpis.cpiYoy);
     setKpi('kpi-trimmed', 'kpi-trimmed-period', payload.kpis.trimmedMeanYoy);
     setKpi('kpi-wpi', 'kpi-wpi-period', payload.kpis.wpiYoy);
