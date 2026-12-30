@@ -8,17 +8,15 @@ summary: >-
   and what it means for the RBA in February.
 category: Inflation
 ---
-If you’ve checked the Aussie Insights homepage this week, or just been flicking through the news, you might have done a double-take at the inflation numbers. Depending on where you look, Australia’s headline inflation rate is either **4.9%** or **3.9%**.
-
-Both numbers are right. Neither is a typo, and nobody is massaging the data. The gap comes down to a major overhaul in how the ABS actually measures inflation—and the timing difference between the new standard and the old one.
+If you’ve pulled up the tracker and the evening bulletins side by side this week, you’ve probably wondered why **3.9%** and **4.9%** are both being called headline inflation. The short version is that the ABS changed the main clock on CPI, and the older quarterly average hasn’t caught up to the new monthly one.
 
 ## Why Australia switched to a monthly headline figure
 
 For years, Australia was one of the few major economies still relying on a quarterly Consumer Price Index (CPI) as its main gauge of inflation. If you wanted to know what prices were doing in real time, you often had to wait months to find out.
 
-In November 2025, starting with the October 2025 data, the ABS flipped the switch. The **complete Monthly CPI** officially replaced the quarterly series as Australia’s primary measure of headline inflation. Instead of a partial indicator, it’s a direct monthly index where 87% of the household basket is priced every single month, 4% quarterly, and 9% annually.
+In November 2025, starting with the October 2025 data, the ABS finally caught up with the rest of the world by switching to monthly reporting. The **complete Monthly CPI** officially replaced the quarterly series as Australia’s primary measure of headline inflation. Instead of a partial indicator, it’s a direct monthly index where 87% of the household basket is priced every single month, 4% quarterly, and 9% annually.
 
-The quarterly CPI hasn’t disappeared completely, though. It’s still published inside the March, June, September, and December monthly releases as a three-month average. It sticks around mostly to smooth out short-term noise, track long-run seasonal trends, and serve legacy contracts or indexation agreements that are legally tied to a quarterly figure.
+The quarterly CPI hasn’t disappeared completely, though. It’s still published inside the March, June, September, and December monthly releases as a three-month average. It sticks around mostly to smooth out short-term noise, track long-run seasonal trends, and serve legacy contracts that are legally tied to a quarterly figure.
 
 | Feature | Monthly CPI (Complete) | Quarterly CPI |
 | :--- | :--- | :--- |
