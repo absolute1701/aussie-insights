@@ -111,10 +111,10 @@ const inflationJson = readJsonSafe(['public/data/inflation-wages.json', 'public/
 const cardsJson = readJsonSafe(['public/data/credit-cards.json', 'public/data/rba-c1-2.json']);
 const atmsJson = readJsonSafe(['public/data/atms.json', 'public/data/rba-c4-1.json']);
 
-const cpiMetric = inflationJson?.kpis?.cpi ?? inflationJson?.kpis?.headlineCpi;
-const wpiMetric = inflationJson?.kpis?.wpi ?? inflationJson?.kpis?.wagePriceIndex;
+const cpiMetric = inflationJson?.kpis?.cpiYoy ?? inflationJson?.kpis?.cpi ?? inflationJson?.kpis?.headlineCpi;
+const wpiMetric = inflationJson?.kpis?.wpiYoy ?? inflationJson?.kpis?.wpi ?? inflationJson?.kpis?.wagePriceIndex;
 const cardBalanceMetric =
-  cardsJson?.kpis?.avgInterestBearingBalance ??
+  cardsJson?.kpis?.avgBalInterest ?? cardsJson?.kpis?.avgInterestBearingBalance ??
   cardsJson?.kpis?.balancesAccruingInterest ??
   cardsJson?.kpis?.avgBalance;
 const atmWithdrawalsMetric = atmsJson?.kpis?.totalWithdrawals;
