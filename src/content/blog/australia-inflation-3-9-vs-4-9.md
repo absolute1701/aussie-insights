@@ -8,42 +8,49 @@ summary: >-
   and what it means for the RBA in February.
 category: Inflation
 ---
-If you looked at the top of Aussie Insights this week — or flicked between the evening news and a statistical table — you may have wondered why Australia appears to have two different headline inflation numbers at once: **4.9%** for the year to October 2026, and **3.9%** on the quarterly CPI series your tracker has been displaying.
+If you’ve checked the Aussie Insights homepage this week, or just been flicking through the news, you might have done a double-take at the inflation numbers. Depending on where you look, Australia’s headline inflation rate is either **4.9%** or **3.9%**.
 
-Neither figure is a typo. Both are all-groups headline inflation measures, and the gap between them is a textbook example of why **cadence and cut-off dates** matter during a statistical transition.
+Both numbers are right. Neither is a typo, and nobody is massaging the data. The gap comes down to a major overhaul in how the ABS actually measures inflation—and the timing difference between the new standard and the old one.
 
-## Both qualify as headline inflation — so why do they disagree?
+## Why Australia switched to a monthly headline figure
 
-"Headline" inflation simply refers to the all-groups Consumer Price Index: the full basket of household goods and services, before stripping out volatile items or applying trimmed-mean exclusions.
+For years, Australia was one of the few major economies still relying on a quarterly Consumer Price Index (CPI) as its main gauge of inflation. If you wanted to know what prices were doing in real time, you often had to wait months to find out.
 
-What separates the two tiles on the overview page isn't the definition of headline CPI; it's **which release window you're looking at**:
+In November 2025, starting with the October 2025 data, the ABS flipped the switch. The **complete Monthly CPI** officially replaced the quarterly series as Australia’s primary measure of headline inflation. Instead of a partial indicator, it’s a direct monthly index where 87% of the household basket is priced every single month, 4% quarterly, and 9% annually.
 
-- **Monthly CPI (4.9% YoY, Oct 2026):** Reflects the ABS's monthly CPI collection, which accelerated from 4.3% in September to 4.9% in October. With the ABS having moved to a full monthly CPI framework (replacing the older partial monthly indicator), this is the figure dominating market pricing and RBA commentary.
-- **Quarterly CPI (3.9% YoY, Q3 2026):** Reflects the older quarterly-cadence series, which lags the monthly calendar by a full quarter and captures different seasonal/averaging dynamics in the basket.
+The quarterly CPI hasn’t disappeared completely, though. It’s still published inside the March, June, September, and December monthly releases as a three-month average. It sticks around mostly to smooth out short-term noise, track long-run seasonal trends, and serve legacy contracts or indexation agreements that are legally tied to a quarterly figure.
+
+| Feature | Monthly CPI (Complete) | Quarterly CPI |
+| :--- | :--- | :--- |
+| **Role** | Primary headline inflation measure (since Oct 2025 data) | Supporting series for indexation, contracts & long-run trends |
+| **How it's built** | Direct monthly index; **87%** of basket priced monthly, **4%** quarterly, **9%** annually | Average of the three monthly CPI indexes in each quarter |
+| **Release timing** | Every month | Published inside the March, June, September & December monthly releases |
+| **Best fit** | Fast policy/market reads and spotting turning points | Smoothing short-term noise and legacy inflation-linked agreements |
+
+Because the monthly reading sits at **4.9% YoY** (for October 2026) while the quarterly average lags behind at **3.9% YoY** (for Q3 2026), we're currently stuck looking at two very different snapshots of the economy.
 
 ## What actually pushed October up to 4.9%?
 
-When a monthly headline print jumps six-tenths of a percentage point in a single month (up from 4.3% to 4.9%), it's rarely one uniform wave across the economy. In the October release, the sharpest pressure came from:
+When monthly inflation jumps from 4.3% in September to 4.9% in October, it’s rarely because everything at the shops suddenly got more expensive all at once. In this latest print, a few specific heavyweights did the damage:
 
-- **Transport & fuel:** Automotive fuel surged sharply over the year (and jumped again in October), pulling transport inflation into double digits.
-- **Housing & electricity:** Power bills rose steeply as earlier government electricity rebates rolled off, alongside ongoing pressure in new dwellings and rents.
-- **Underlying momentum:** Crucially for Martin Place, the annual **trimmed mean** also lifted (to **3.8%** in October) — well above the RBA's 2–3% target band.
+- **Fuel and transport:** Petrol prices surged over the year and jumped again in October, dragging transport inflation into double digits.
+- **Electricity and housing:** Power bills climbed sharply as earlier government rebates rolled off, adding to the stubborn pressure already sitting in rents and new home builds.
+- **Underlying heat:** Probably the most frustrating detail for the Reserve Bank is that the **trimmed mean**—the measure that strips out the wild swings—also crept up to **3.8%**. That’s still comfortably above the RBA’s 2–3% target band.
 
-## Why the RBA held at 4.85% — and what to watch next
+## Why the RBA held fire at 4.85%
 
-At its 7–8 December 2026 meeting, the RBA Monetary Policy Board unanimously left the cash rate target unchanged at **4.85%**. A 4.9% monthly headline print keeps policymakers on high alert, but holding rather than hiking signals the Board is still weighing the lagged impact of earlier tightening alongside softer pockets of demand.
+Despite that 4.9% monthly spike, the RBA Monetary Policy Board unanimously held the cash rate at **4.85%** at its December meeting.
 
-Three dates will test whether the 3.9% vs. 4.9% gap narrows or widens in early 2027:
+If the headline number is knocking on the door of 5%, why didn't they hike? Because the monthly series is volatile by nature. A big jump driven by rolling-off rebates and fuel swings doesn't automatically mean the whole economy is overheating again. Holding steady gives the Board time to see how much lagged pain from previous rate hikes is still working its way through household budgets.
 
-1. **6 January 2027:** Next ABS monthly CPI update — the first real check on whether fuel and energy shocks are fading or broadening.
-2. **9 February 2027:** The RBA's first cash-rate decision of 2027.
-3. **The next quarterly CPI & WPI cycle:** Where households can see whether wage growth (3.5% YoY in the latest quarterly reading) is still trailing headline prices.
+Three dates will tell us whether the gap between 3.9% and 4.9% closes or blows out further:
 
-## How to read the dashboard as a journalist or household
+1. **6 January 2027:** The next ABS monthly CPI release. This is the first clean look at whether October’s fuel and energy spikes were a blip or the start of a broader trend.
+2. **9 February 2027:** The RBA’s first cash rate decision of the new year.
+3. **The next quarterly CPI and WPI cycle:** Where we’ll find out if wage growth (currently sitting at **3.5% YoY**) is falling even further behind the cost of living.
 
-Putting both tiles side-by-side on `/inflation-wages` isn't about clutter; it prevents two common mistakes:
+## How to read the dashboard
 
-- **Don't cite 3.9% as "today's inflation"** if your reader is reacting to October's 4.9% release.
-- **Don't treat a single 4.9% monthly spike as permanent** without checking the trimmed mean, category breadth, and the next ABS release.
+We’ve put both the monthly and quarterly headline tiles side-by-side on the site deliberately. If you’re tracking the economy—or reporting on it—it’s the easiest way to avoid two common traps: quoting 3.9% as "today's inflation" when the market is already trading off 4.9%, or panicking over a single noisy monthly jump without checking the smoothed quarterly trend and trimmed mean underneath it.
 
-Explore the live series and category breakdown in the [Inflation & Wage Growth Tracker](/inflation-wages).
+You can dig into the live series and see which individual categories are moving the most in our [Inflation & Wage Growth Tracker](/inflation-wages).
